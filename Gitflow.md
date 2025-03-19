@@ -43,3 +43,17 @@ Ja, wijzigingen worden ingediend via Pull Requests (PRs).
 
 * De PR moet een duidelijke beschrijving bevatten van de wijziging.
 * Minstens één andere developer moet de PR reviewen en goedkeuren voordat deze wordt gemerged.
+
+## 📂 Welke assets worden gecommit?
+* ✅ Code: Alle scripts en configuraties.
+* ✅ Blender Animaties: Alleen geoptimaliseerde .blend bestanden.
+* ✅ Sprites & UI-assets: Geoptimaliseerde PNG’s en SVG’s.
+
+## 🚫 Wat houden jullie buiten de repo?
+* ❌ Grote bestanden zoals ongecomprimeerde assets en onbewerkte 3D-modellen.
+* ❌ Externe libraries en packages (worden via package managers beheerd).
+* ❌ Gevoelige gegevens zoals API-sleutels of gebruikersdata.
+
+## 📦 Hoe gaan jullie om met grote files?
+* We gebruiken Git LFS (Large File Storage) voor grote assets.
+* Indien mogelijk, worden grote bestanden gehost op een externe opslag (bijv. Google Drive) en in de repo vervangen door verwijzingen.
