@@ -10,3 +10,30 @@ Voorbeelden:
 * [Feature] Toegevoegd match-3 power-up systeem
 * [Fix] Opgelost: Dash werkte niet correct
 * [Refactor] Code opgeschoond in Match3Grid.cs
+
+✅ Branches volgen dit format:
+type/naam-van-feature
+Voorbeelden:
+
+* feature/match3-combat
+* bugfix/stamina-calculatie
+* refactor/ui-optimalisatie
+
+## 🌿 Waar maken jullie branches voor en wanneer worden deze weer gemerged?
+* Feature branches: Voor nieuwe functies of verbeteringen.
+* Bugfix branches: Voor het oplossen van specifieke bugs.
+* Hotfix branches: Voor kritieke fixes in de productieversie.
+* Branches worden gemerged naar main of develop via een Pull Request (PR), na review.
+
+## 🚀 Waar staat de final version?
+De stabiele, productierijpe versie staat altijd op de main branch. De develop branch bevat de nieuwste wijzigingen die nog getest worden.
+
+## 🔄 Wat doen jullie als er een conflict is?
+* Teamleden lossen conflicts lokaal op, testen de oplossing en pushen daarna.
+* Als een conflict niet direct opgelost kan worden, wordt het besproken in een code review.
+
+## 👥 Wie is waar verantwoordelijk voor?
+* GameManager & Core Systems → Algemeen projectbeheer en technische architectuur.
+* Match-3 Systeem → Implementatie en optimalisatie.
+* Fighting Mechanic → Animaties, abilities en balancering.
+* UI & UX → Ontwerp en implementatie van interface-elementen.
