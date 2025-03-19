@@ -45,6 +45,8 @@ Ja, wijzigingen worden ingediend via Pull Requests (PRs).
 * Minstens één andere developer moet de PR reviewen en goedkeuren voordat deze wordt gemerged.
 
 ## 📂 Welke assets worden gecommit?
+* Generally the files YOU have modified or added. If you don't recognize a changed file it is highly advised to exclude those files from the commit.
+
 * ✅ Code: Alle scripts en configuraties.
 * ✅ Blender Animaties: Alleen geoptimaliseerde .blend bestanden.
 * ✅ Sprites & UI-assets: Geoptimaliseerde PNG’s en SVG’s.
