@@ -37,3 +37,9 @@ De stabiele, productierijpe versie staat altijd op de main branch. De develop br
 * Match-3 Systeem → Implementatie en optimalisatie.
 * Fighting Mechanic → Animaties, abilities en balancering.
 * UI & UX → Ontwerp en implementatie van interface-elementen.
+
+## 🔎 Werken jullie met pull requests? Wie keurt deze goed?
+Ja, wijzigingen worden ingediend via Pull Requests (PRs).
+
+* De PR moet een duidelijke beschrijving bevatten van de wijziging.
+* Minstens één andere developer moet de PR reviewen en goedkeuren voordat deze wordt gemerged.
