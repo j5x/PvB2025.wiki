@@ -1,3 +1,9 @@
 # Welcome to our game wiki
 **Below here are the links:**
 
+* [Agile Planning](https://github.com/j5x/PvB2025/wiki/Agile-Planning)
+* 
+* 
+* 
+* 
+* 
