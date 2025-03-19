@@ -4,6 +4,8 @@
 * [Agile Planning](https://github.com/j5x/PvB2025/wiki/Agile-Planning)
 * [Code-Conventions](https://github.com/j5x/PvB2025/wiki/Code-Conventions)
 * [Functioneel-Ontwerp](https://github.com/j5x/PvB2025/wiki/Functioneel-Ontwerp)
-* 
-* 
-* 
+* [Gitflow](https://github.com/j5x/PvB2025/wiki/Gitflow)
+* [Notulen](https://github.com/j5x/PvB2025/wiki/Notulen)
+* [Pipeline](https://github.com/j5x/PvB2025/wiki/Pipeline)
+* [Technisch-Ontwerp](https://github.com/j5x/PvB2025/wiki/Technisch-Ontwerp)
+* [Test-Footage](https://github.com/j5x/PvB2025/wiki/Test-Footage)
