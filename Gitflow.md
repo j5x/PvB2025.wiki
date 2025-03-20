@@ -5,7 +5,6 @@
 ## 🌲 Conventions voor naamgeving van commits en branches?
 ✅ Commit messages volgen het formaat: [Type]
 Korte en Krachtige beschrijving
-
 Voorbeelden:
 * [Feature] Toegevoegd match-3 power-up systeem
 * [Fix] Opgelost: Dash werkte niet correct
