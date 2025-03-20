@@ -20,7 +20,7 @@
 ## 4. Testing & Implementatie
 * Assets als Prefabs en Animators in Unity integreren
 * Shader optimalisatie voor mobile performance
-* Verantwoordelijk: Jahvairo
+* Verantwoordelijk: Unity Dev
 
 **Voeg eventueel ook screenshots toe**
 
