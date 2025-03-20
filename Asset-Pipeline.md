@@ -10,8 +10,8 @@
 * Tools: Photoshop, Clip Studio Paint, Procreate
 ## 2. Asset Creatie
 * Sprites & UI: 2D-artists maken sprites en UI in de Tools die hun gebruiken.
-
-* Animaties: Frame-based (Sprite Sheets) of Skeletal Animation (Spine, Unity Animator) ! Scheduled to change
+* Animaties: Skeletal Animation (Spine, Unity Animator) 
+* Verantwoordelijk: Aurora
 ## 3. Optimalisatie & Unity Import
 * Textures: Power-of-Two resoluties (512x512, 1024x1024)
 * UI: Gebruik Sprite Atlassen voor batching
