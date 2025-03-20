@@ -35,7 +35,7 @@
 
 # 🛠 Code Pipeline
 ## 1. Planning & To-Do's
-* Taken per sprint worden bijgehouden in Jira/Trello/Notion
+* Taken per sprint worden bijgehouden in onze [Trello](https://trello.com/b/QKXxfOid/pvb2025)
 * Features worden ontwikkeld in Feature Branches
 * Verantwoordelijk: Alle Developers
 ## 2. Development & Testing
@@ -43,7 +43,7 @@
 * Debugging met Unity Console & Profiler
 * Verantwoordelijk: Unity Devs
 ## 3. Integratie & Bugfixing
-* Code wordt gepusht en gemerged in de main branch
+* Code wordt gepusht en gemerged in de develop branch
 * QA en playtesting voor checks
 * Verantwoordelijk: Unity Devs
 ## 4. Performance Optimalisatie
