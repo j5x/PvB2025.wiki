@@ -16,7 +16,7 @@
 * Textures: Power-of-Two resoluties (512x512, 1024x1024)
 * UI: Gebruik Sprite Atlassen voor batching
 
-* Verantwoordelijk: Tech Artist / Unity Dev
+* Verantwoordelijk: Jahvairo (Dit is technische stuff in Unity)
 ## 4. Testing & Implementatie
 * Assets als Prefabs en Animators in Unity integreren
 * Shader optimalisatie voor mobile performance
