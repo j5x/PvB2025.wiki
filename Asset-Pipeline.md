@@ -9,18 +9,18 @@
 * Output: Styleguide, concept art, UI mockups
 * Tools: Photoshop, Clip Studio Paint, Procreate
 ## 2. Asset Creatie
-* Sprites & UI: 2D-artists maken sprites en UI in Photoshop/Aseprite/Krita
-* 3D Models (indien nodig): 3D-artists werken in Blender/Maya
-* Animaties: Frame-based (Sprite Sheets) of Skeletal Animation (Spine, Unity Animator)
+* Sprites & UI: 2D-artists maken sprites en UI in de Tools die hun gebruiken.
+
+* Animaties: Frame-based (Sprite Sheets) of Skeletal Animation (Spine, Unity Animator) ! Scheduled to change
 ## 3. Optimalisatie & Unity Import
 * Textures: Power-of-Two resoluties (512x512, 1024x1024)
 * UI: Gebruik Sprite Atlassen voor batching
-* 3D Models: Correcte pivots, minimale polycount, correcte normals
+
 * Verantwoordelijk: Tech Artist / Unity Dev
 ## 4. Testing & Implementatie
 * Assets als Prefabs en Animators in Unity integreren
 * Shader optimalisatie voor mobile performance
-* Verantwoordelijk: Unity Dev
+* Verantwoordelijk: Jahvairo
 
 **Voeg eventueel ook screenshots toe**
 
