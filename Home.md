@@ -6,7 +6,7 @@
 * [Functioneel-Ontwerp](https://github.com/j5x/PvB2025/wiki/Functioneel-Ontwerp)
 * [Gitflow](https://github.com/j5x/PvB2025/wiki/Gitflow)
 * [Notulen](https://github.com/j5x/PvB2025/wiki/Notulen)
-* [Pipeline](https://github.com/j5x/PvB2025/wiki/Pipeline)
+* [Pipeline](https://github.com/j5x/PvB2025/wiki/Asset-Pipeline)
 * [Technisch-Ontwerp](https://github.com/j5x/PvB2025/wiki/Technisch-Ontwerp)
 * [Test-Footage](https://github.com/j5x/PvB2025/wiki/Test-Footage)
 
