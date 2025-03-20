@@ -57,7 +57,7 @@
 ## 1. Builds
 * Builds voor Android (APK/AAB) & iOS (IPA)
 * Verantwoordelijk: Lead Dev
-## # 2. Testing & Debugging
+## 2. Testing & Debugging
 * Playtests met verschillende toestellen (iOS & Android)
 * Gebruik van Unity Profiler en Crashlytics
 * Verantwoordelijk: QA, Dev Team
