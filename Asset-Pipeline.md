@@ -54,8 +54,7 @@
 ***
 
 # 📤 Deployment Pipeline
-## 1. Automatische Builds
-* CI/CD tools: Unity Cloud Build, GitHub Actions
+## 1. Builds
 * Builds voor Android (APK/AAB) & iOS (IPA)
 * Verantwoordelijk: Lead Dev
 ## # 2. Testing & Debugging
