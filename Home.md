@@ -12,3 +12,4 @@
 
 Visuele & Conceptuele documenten:
 * [Styleguide](https://trello.com/c/4DcX4rt1/6-styleguide)
+* [Concept Document](https://docs.google.com/document/d/1KySR0QuPdx2Chlq26f9HLXdD76pm5M7t5i4uV3YAl_Q/edit?usp=sharing)
