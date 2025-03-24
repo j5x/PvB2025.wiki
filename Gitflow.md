@@ -35,7 +35,7 @@ De stabiele, productierijpe versie staat altijd op de main branch. De develop br
 * Gitmasters: Jason & Jahvairo
 
 ## 🔎 Werken jullie met pull requests?
-Nee, wij hebben een onderlinge verdeling voor de devs. Dus diegene die heeft gewerkt aan een feature is daar ook verantwoordelijk voor de changes, refactoring en aanpassingen daarvan. Zodra die zijn gebeurt kijkt 1 van de andere devs mee om de puntjes op de i te zetten voor het gemerged kan worden.
+Ja, zodra een code-related feature af is opent diegene of een andere dev een pull request om het te reviewen en te mergen naar develop incase het good-to-go is. We laten comments achter in de pull request als feedback en verbetering qua code of structuur.
 
 * Minstens één andere developer moet de code/changes reviewen en goedkeuren voordat deze wordt gemerged.
 
