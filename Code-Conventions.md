@@ -1,11 +1,4 @@
-## 1. Project Structure:
-* 📂 Scripts/ ->
-* 📂 Core/ → (GameManager, SceneLoader, Services)
-* 📂 Gameplay/ → (Match3, Fighting, Player, Enemy, AI)
-* 📂 UI/ → (HUD, Menus, Popups)
-* 📂 Data/ → (ScriptableObjects, JSON, Configurations)
-
-## 2. Naming Conventions:
+## 1. Naming Conventions:
 * ✅ C# Files & Classes → PascalCase (GameManager.cs, Match3Grid.cs)
 * ✅ Methods → PascalCase (HandleMatch(), SpawnComboEffect())
 * ✅ Variables → camelCase (currentHealth, maxComboCount)
