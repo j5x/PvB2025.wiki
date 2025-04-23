@@ -15,4 +15,4 @@ Visuele & Conceptuele documenten:
 * [Concept Document](https://docs.google.com/document/d/1KySR0QuPdx2Chlq26f9HLXdD76pm5M7t5i4uV3YAl_Q/edit?usp=sharing)
 
 Documentatie:
-* [Match 3](https://github.com/j5x/PvB2025/wiki/Match3)
+* [Match 3](https://github.com/j5x/PvB2025/wiki/Match-3)
