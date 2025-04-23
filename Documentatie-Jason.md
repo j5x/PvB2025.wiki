@@ -117,7 +117,10 @@ To pin it to the top-left:
 - Set `gridOffset` to `(0, screenHeight - gridHeight, 0)` (customized to your camera setup).
 
 
+***
 
+
+***
 
 ## 📱 UI Scaling (Main Menu)
 - **Background Scaling**: Uses a `Canvas` with `CanvasScaler` set to `Scale With Screen Size` to support phone resolutions.
