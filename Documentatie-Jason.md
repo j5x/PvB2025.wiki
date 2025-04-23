@@ -128,9 +128,9 @@ To pin it to the top-left:
 
 ---
 
-## 🎮 Start Button Script
+## 🎮 Main Menu
 Loads the next scene when pressed:
-
+This is the start button
 ```csharp
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -145,8 +145,7 @@ public class StartButton : MonoBehaviour
 ```
 
 ---
-
-## 📃 Credits Pop-Up
+This is the credits button
 - UI Text/Panel toggled by button:
 ```csharp
 using UnityEngine;
