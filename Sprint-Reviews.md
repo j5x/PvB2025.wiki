@@ -44,7 +44,6 @@ Tijdens Sprint Review 1 kregen we zowel van de klant als het development team wa
   De huidige snelheid van het matchen is te hoog, waardoor het voor spelers moeilijk is om te zien wat er gebeurt. Vertraag de animaties en maak de matches iets uitdagender qua tempo.
 
 ---
-
 ## ✅ Actiepunten voor Sprint 2
 
 - Sprintplanning opstellen en documenteren.
@@ -57,6 +56,8 @@ Tijdens Sprint Review 1 kregen we zowel van de klant als het development team wa
 - Matching-timing optimaliseren voor betere visuele leesbaarheid.
 - UI-scaling herzien met behulp van canvas settings.
 
+---
+---
 
 # 📋 Sprint Review 2 – Klantfeedback
 
