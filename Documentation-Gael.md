@@ -240,3 +240,90 @@ FindObjectOfType<RoundTimer>()?.EnemyDefeated();
 
 * After the third round’s enemies spawn and die, StartRound(3) will “out of bounds” and simply log “All rounds complete!” — tie that to your victory UI or scene-transition call in OnRoundStart or via another UnityEvent.
 
+
+***
+
+
+
+## 3. Health Configuration (HealthConfig)
+### 3.1. Overview
+* ScriptableObject that defines per-character health parameters:
+
+  * `maxHealth`
+
+  * `canRegenerate`
+
+  * `regenRate` & `regenAmount`
+
+Each character (player or enemy) points at one of these configs so you can tweak HP and regen in the Inspector.
+
+
+### 3.2. HealthComponent
+#### * MonoBehaviour you add (or auto-add) to every character.
+
+* Fields
+
+  * baseMaxHealth, currentHealth
+
+  * regenMultiplier, damageMultiplier
+
+#### * Initialization
+
+  * InitializeHealth(HealthConfig) reads the SO into baseMaxHealth & currentHealth.
+
+  * Starts a repeating regen coroutine if enabled.
+
+#### * Public API
+
+  * TakeDamage(int amount) → applies multipliers, clamps at 0, fires OnHealthChanged(int) and OnDeath when HP hits zero.
+
+  * Heal(int amount) → clamps at max, fires OnHealthChanged.
+
+#### * Events
+
+  * OnHealthChanged(int) → subscribe UI bars or other feedback.
+
+  * OnDeath → triggers character cleanup or round logic.
+
+### 3.3. Character Base Class
+#### *  Abstract Character : MonoBehaviour that both Player and Enemy inherit.
+
+#### * Responsibility
+
+  * In Awake() it ensures there’s a HealthComponent, runs InitializeHealth, and hooks OnDeath → Die().
+
+  * Exposes public virtual void TakeDamage(float) which simply calls the HealthComponent.
+ 
+  * Defines two abstract methods Attack() and Defend() for subclasses to implement.
+
+### 3.4. AttackComponent
+#### * MonoBehaviour you attach alongside Character.
+
+#### * Config
+
+  * A list of AttackConfig ScriptableObjects, each defining an animation trigger, damage amount, and delay.
+
+  * A flag isAIControlled to auto-loop attacks on enemies.
+
+#### * PerformAttack
+
+  * Chooses an AttackConfig, fires the Animator trigger, and uses Invoke(ExecuteAttackLogic, delay) to schedule the hit.
+
+#### * ExecuteAttackLogic
+
+  * Looks at character (Player or Enemy) and finds the opposing actor in the scene (FindObjectOfType<Enemy>() or <Player>()).
+
+  * Calls that actor’s TakeDamage(attackDamage).
+
+  * Logs the hit.
+
+### 3.5. Runtime Flow
+1. Match-3 trigger (or a button press) calls Player.Attack(), which under the hood does attackComponent.PerformAttack().
+
+2. The Animator plays the punch/kick animation.
+
+3. After attackDelay seconds, ExecuteAttackLogic() runs and applies damage to the target’s HealthComponent.
+
+4. HealthComponent.TakeDamage() reduces HP, fires OnHealthChanged (UI updates), and if HP ≤ 0, fires OnDeath.
+
+5. OnDeath in the Character base class calls Die(), which cleans up the GameObject (and informs the spawner or round timer).
