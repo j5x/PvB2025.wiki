@@ -4,6 +4,6 @@
 * Sprint planningen
 * Sprint refinements
 * [Daily Scrums](https://github.com/j5x/PvB2025/wiki/Daily-Scrums)
-* Sprint Reviews
+* [Sprint Reviews](https://github.com/j5x/PvB2025/wiki/Sprint-Reviews)
 * Sprint Retrospectives
 
