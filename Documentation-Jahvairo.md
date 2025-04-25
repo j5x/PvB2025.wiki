@@ -19,6 +19,7 @@ canvasScaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
 canvasScaler.referenceResolution = new Vector2(1080, 1920);
 canvasScaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
 canvasScaler.matchWidthOrHeight = 0.5f; // Balanced scaling
+```
 
 ## 🧷 Safe Area Support
 ### Purpose
