@@ -41,19 +41,19 @@ Display the health of Player and Enemy in the UI.
 Manages end-of-round outcomes, either win or lose.
 
 ### Features
-Integrated into GameManager.
+* Integrated into `GameManager`.
 
-Triggers when:
+* Triggers when:
 
-Player HP reaches 0 → Defeat
+  * Player HP reaches 0 → Defeat
 
-Enemy defeated and last round completed → Victory
+  * Enemy defeated and last round completed → Victory
 
-Round timer expires → conditionally triggers Defeat
+  * Round timer expires → conditionally triggers Defeat
 
-Displays Win/Lose UI panels.
+* Displays Win/Lose UI panels.
 
-Halts gameplay and disables input on end.
+* Halts gameplay and disables input on end.
 
 ## 🧍 Character Prefabs (Player / Enemy)
 ### Purpose
@@ -62,22 +62,22 @@ Provides modular prefabs for spawning characters in the scene.
 ### Player Prefab
 * Contains:
 
-* Character component
+  * `Character component`
 
-* HealthComponent
+  * `HealthComponent`
 
-* Animator with combat states
+  * `Animator` with combat states
  
-* WeaponCollider (enabled via animation events)
+  * `WeaponCollider` (enabled via animation events)
 
 ### Enemy Prefab
 * Contains:
 
-* Character + EnemyAIComponent
+  * `Character` + `EnemyAIComponent`
 
-* AttackComponent referencing ScriptableObjects
+  * `AttackComponent` referencing ScriptableObjects
 
-* Animator with 3+ randomizable attack animations
+  * `Animator` with 3+ randomizable attack animations
 
 ## 🥊 Attack System (Player + Enemy)
 ### Player Attacks
@@ -85,12 +85,12 @@ Provides modular prefabs for spawning characters in the scene.
 
 * Player character enters attack animation.
 
-* WeaponCollider is enabled at the correct frame via Animation Event.
+* `WeaponCollider` is enabled at the correct frame via Animation Event.
 
 * Damage is applied if it collides with the enemy.
 
 ### Enemy Attacks
-* Automatically triggered by AttackComponent every X seconds.
+* Automatically triggered by `AttackComponent` every X seconds.
 
 * Uses ScriptableObject list of attack data (name, animation, damage).
 
@@ -99,28 +99,28 @@ Provides modular prefabs for spawning characters in the scene.
 * Plays animation and applies damage to Player.
 
 ## 🧠 Character Classes (Inheritance)
-### Base Class: Character
+### Base Class: `Character`
 * Shared logic for:
 
-* HealthComponent
+  * HealthComponent
 
-* Damage + hit reactions
+  * Damage + hit reactions
 
-* Animator setup
+  * Animator setup
 
-* Animation triggers
+  * Animation triggers
 
 ### Subclasses:
-* Player
+* `Player`
 
-* Controlled via Match-3.
+  * Controlled via Match-3.
 
-* Triggers attacks via tile matches.
+  * Triggers attacks via tile matches.
 
-* Enemy
+* `Enemy`
 
-* AI-driven.
+  * AI-driven.
 
-* Executes timed attacks from list.
+  * Executes timed attacks from list.
 
-* Uses EnemyAIComponent for behavior.
+  * Uses EnemyAIComponent for behavior.
