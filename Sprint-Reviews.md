@@ -1,3 +1,63 @@
+# 📋 Sprint Review 1 – Klant- en Developerfeedback
+
+Tijdens Sprint Review 1 kregen we zowel van de klant als het development team waardevolle feedback over de vroege prototypefase van *Candy Dandy*. Hieronder een overzicht van de belangrijkste punten en verbeteracties.
+
+---
+
+## 📌 Klantfeedback
+
+- **Planning voor Sprint 2 opstellen**  
+  De klant wil inzicht krijgen in onze volgende stappen. Er wordt verwacht dat er een duidelijke planning wordt gepresenteerd aan het begin van elke sprint.
+
+- **Snoepkleuren laten opvallen**  
+  De snoepjes moeten visueel sterker naar voren komen, bijvoorbeeld door levendigere kleuren of lichteffecten.
+
+- **UI-elementen toevoegen**  
+  De gebruikersinterface hoeft nog niet volledig functioneel te zijn, maar er moet wel een visuele representatie zijn voor o.a. healthbars, attack-meters en andere HUD-elementen.
+
+- **Ondersteuning voor meerdere resoluties**  
+  Het spel moet correct schalen op zowel tablets als mobiele telefoons. Er moet extra aandacht komen voor UI-scaling en aspect ratio’s.
+
+- **Combat-idee: special attacks via bars**  
+  Suggestie om een vechtsysteem te introduceren waarin personages een special attack krijgen zodra een bepaalde balk gevuld is tijdens het matchen.
+
+---
+
+## 🧪 Developerfeedback
+
+- **NullReferenceException in GridManager (co-routines)**  
+  Er is een bug ontstaan door een co-routine die `null` aanroept. Dit dient zo snel mogelijk gefixt te worden.
+
+- **Art scaling issues**  
+  De huidige art schaalt niet goed mee met verschillende resoluties. Assets moeten beter geoptimaliseerd worden.
+
+- **Concept 1 en 2 combineren**  
+  Combineer de sterke elementen van beide spelconcepten. Zorg ervoor dat de eenvoud behouden blijft, bijvoorbeeld door aanvallen logisch te linken aan bijpassende snoepjes.
+
+- **Visuele feedback toevoegen aan prototype**  
+  Er moet duidelijk visueel effect zijn bij acties zoals matchen of aanvallen. Dit verhoogt de feedback naar de speler.
+
+- **UI-scaling met canvassen verbeteren**  
+  Het huidige UI-systeem moet responsief zijn en correct schalen op verschillende schermgroottes door gebruik van goed ingestelde canvases.
+
+- **Timing van matches aanpassen**  
+  De huidige snelheid van het matchen is te hoog, waardoor het voor spelers moeilijk is om te zien wat er gebeurt. Vertraag de animaties en maak de matches iets uitdagender qua tempo.
+
+---
+
+## ✅ Actiepunten voor Sprint 2
+
+- Sprintplanning opstellen en documenteren.
+- Snoepkleuren en visuele stijl verbeteren.
+- UI-elementen mocken voor presentatie.
+- Tablet- en mobielresoluties testen en optimaliseren.
+- Combat-mechaniek met speciale aanvallen uitwerken.
+- Bugfix in GridManager co-routine.
+- Art assets herzien voor betere schaalbaarheid.
+- Matching-timing optimaliseren voor betere visuele leesbaarheid.
+- UI-scaling herzien met behulp van canvas settings.
+
+
 # 📋 Sprint Review 2 – Klantfeedback
 
 Tijdens Sprint Review 2 kregen we waardevolle feedback van de klant op onze huidige voortgang van *Candy Dandy*. Hieronder volgt een overzicht van de belangrijkste aandachtspunten en actiepunten:
