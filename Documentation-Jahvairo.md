@@ -1,18 +1,24 @@
 # ⚙️ Game Systems Overview
 ## This page documents the key systems recently implemented in the project. These systems form the foundation for core gameplay, visuals, and character interactions.
 
+---
+
 ## 📱 UI Scaling System
 ### Purpose
 * Ensures UI elements scale correctly across different mobile resolutions and aspect ratios.
 
 ### Features
 * Uses Canvas Scaler set to Scale with Screen Size.
-
 * Target resolution: 1080x1920 (Portrait).
-
 * Anchors and pivots are set carefully for adaptive layouts.
-
 * Combined with SafeArea system for notch support (see below).
+
+```csharp
+// Canvas Scaler Settings Example
+canvasScaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+canvasScaler.referenceResolution = new Vector2(1080, 1920);
+canvasScaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
+canvasScaler.matchWidthOrHeight = 0.5f; // Balanced scaling
 
 ## 🧷 Safe Area Support
 ### Purpose
