@@ -32,7 +32,7 @@ We manage our tasks, sprints, and backlog using a **Trello board** that is organ
 
 ## 📋 SCRUM Elements We Use
 
-- **Sprints**: Two-week development cycles.
+- **Sprints**: Three-week development cycles.
 - **Daily Check-ins**: Team updates through messages or quick standups.
 - **Sprint Planning**: Select and estimate tasks for each sprint.
 - **Sprint Review & Retrospective**: Evaluate progress and adjust future workflows.
