@@ -40,7 +40,7 @@ Candy Dandy is een Match-3 vechtgame waarin spelers snoepjes matchen om aanvalle
 
 ---
 
-## 🎮 Sprint 3 – Combat, Polishing & Android Build
+## 🎮 Sprint 3 – Combat, Polishing & Phone Build
 
 **Doel:** Special attacks en animaties toevoegen + final touches voor presentatie/build.
 
@@ -48,7 +48,7 @@ Candy Dandy is een Match-3 vechtgame waarin spelers snoepjes matchen om aanvalle
 - Combat uitbreiden met special bars (volle balk = special attack)
 - Animaties en effecten toevoegen bij aanvallen
 - Balancing: attack strength, grid difficulty verhogen
-- Android build maken en testen
+- Phone build maken en testen
 - UI finaliseren (functioneel maken)
 - Bug fixing & code opschonen
 - GitHub Wiki updaten (features, flow, systeem)
