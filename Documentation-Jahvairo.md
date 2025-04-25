@@ -27,10 +27,26 @@ Ensures UI does not overlap with device-specific screen cutouts (e.g., notches, 
 
 ### Features
 * Implemented via a SafeAreaController MonoBehaviour.
-
 * Dynamically adjusts RectTransforms to fit inside the platform-specific safe zone.
-
 * Works on iOS and Android.
+
+```csharp
+// SafeAreaController.cs (Excerpt)
+void ApplySafeArea()
+{
+    Rect safeArea = Screen.safeArea;
+    Vector2 anchorMin = safeArea.position;
+    Vector2 anchorMax = safeArea.position + safeArea.size;
+
+    anchorMin.x /= Screen.width;
+    anchorMin.y /= Screen.height;
+    anchorMax.x /= Screen.width;
+    anchorMax.y /= Screen.height;
+
+    rectTransform.anchorMin = anchorMin;
+    rectTransform.anchorMax = anchorMax;
+}
+```
 
 ## 🩸 HP Bar Integration
 ### Purpose
