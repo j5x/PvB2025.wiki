@@ -12,7 +12,7 @@ We manage our tasks, sprints, and backlog using a **Trello board** that is organ
 | **Misc** | For storing loose concepts, style guides, links, and conventions (non-direct tasks). |
 | **Product Backlog** | A collection of all known features, improvements, and bugs. These are tasks that might enter a sprint later. |
 | **User Stories** | Focused user-driven tasks, written in user story format ("As a player, I want..."). |
-| **Sprint 2 Backlog** | Tasks selected for the current sprint, ready to be worked on. |
+| **Sprint 1/2/3 Backlog** | Tasks selected for the current sprint, ready to be worked on. |
 | **To-Do** | Specific sprint tasks that are ready to start. |
 | **Doing** | Tasks that are currently being worked on. |
 | **Review** | Finished tasks that are waiting for review, testing, or feedback. |
