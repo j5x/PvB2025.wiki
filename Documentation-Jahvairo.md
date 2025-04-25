@@ -117,53 +117,110 @@ Provides modular prefabs for spawning characters in the scene.
 ### Player Prefab
 * Contains:
 
-  * `Character component`
+  * `Character` : 'Player.cs'
 
-  * `HealthComponent`
+  * `HealthComponent.cs`
 
-  * `Animator` with combat states
+  * `AttackComponent.cs` with AI-control disabled
  
-  * `WeaponCollider` (enabled via animation events)
+  * `Animator` with combat transitions
 
 ### Enemy Prefab
 * Contains:
 
-  * `Character` + `EnemyAIComponent`
+  * `Character` : `Enemy.cs`
 
-  * `AttackComponent` referencing ScriptableObjects
+  * `AttackComponent.cs` - with an array of attacks
 
   * `Animator` with 3+ randomizable attack animations
 
 ## 🥊 Attack System (Player + Enemy)
-### Player Attacks
-* Triggered by Match-3 input (handled elsewhere).
 
-* Player character enters attack animation.
+### AttackComponent
+- Holds a list of `AttackConfig` ScriptableObjects.
+- Plays the associated animation (`animator.SetTrigger()`).
+- After a configurable delay, applies damage directly to the opposing character.
+- ✅ No hitboxes or colliders needed — targets are found via `FindObjectOfType<>()`.
 
-* `WeaponCollider` is enabled at the correct frame via Animation Event.
+```csharp
+// AttackComponent.cs (Excerpt)
+public void PerformAttack(int? attackIndex = null)
+{
+    currentAttackConfig = attackConfigs[attackIndex ?? Random.Range(0, attackConfigs.Count)];
+    animator.SetTrigger(currentAttackConfig.animatorParameter);
+    Invoke(nameof(ExecuteAttackLogic), currentAttackConfig.attackDelay);
+}
 
-* Damage is applied if it collides with the enemy.
+private void ExecuteAttackLogic()
+{
+    if (character is Player)
+        FindObjectOfType<Enemy>()?.TakeDamage(currentAttackConfig.attackDamage);
+    else if (character is Enemy)
+        FindObjectOfType<Player>()?.TakeDamage(currentAttackConfig.attackDamage);
+}
+```
 
-### Enemy Attacks
-* Automatically triggered by `AttackComponent` every X seconds.
+## 🧑‍🎮 Player Attacks
+- Triggered by Match-3 input (`GridManager.OnMatchMade`).
+- Has a short cooldown (`attackCooldown`) to prevent rapid spamming.
+- Damage is applied automatically — no physical collision checks required.
 
-* Uses ScriptableObject list of attack data (name, animation, damage).
+```csharp
+// Player.cs (Excerpt)
+protected override void Attack()
+{
+    if (isAttacking || attackComponent == null || attackComponent.attackConfigs.Count == 0)
+        return;
 
-* Chooses randomly from available attacks.
+    isAttacking = true;
+    attackComponent.PerformAttack(0);
+    StartCoroutine(ResetAttackCooldown());
+}
+```
+## 👹 Enemy (Inherits from Character)
 
-* Plays animation and applies damage to Player.
+### 🔧 Initialization
+- Retrieves (or adds) `AttackComponent` in `Awake()`.
+- Sets default attack via `InitializeAttack()`.
+- Starts timed AI attack loop using `AIControlledAttackLoop(interval)`.
+
+### 🕒 Auto-Attacks
+- Attacks repeatedly using `InvokeRepeating()` every `attackInterval` seconds.
+- Chooses a random attack from the list each time.
+
+### 💀 On Death
+- Notifies `RoundTimer` directly via `NotifyEnemyDefeated()`.
+- Allows `GameManager` to track round progression.
+
+```csharp
+// AttackComponent.cs (Excerpt)
+public void AIControlledAttackLoop(float interval)
+{
+    if (!isAIControlled) return;
+    InvokeRepeating(nameof(PerformRandomAttack), 0f, interval);
+}
+```
+
 
 ## 🧠 Character Classes (Inheritance)
 ### Base Class: `Character`
 * Shared logic for:
-
   * HealthComponent
-
+  * AttackComponent
   * Damage + hit reactions
 
   * Animator setup
 
   * Animation triggers
+
+```csharp
+// Character.cs (Excerpt)
+public virtual void TakeDamage(float damage)
+{
+    if (healthComponent != null)
+        healthComponent.TakeDamage((int)damage);
+}
+```
 
 ### Subclasses:
 * `Player`
