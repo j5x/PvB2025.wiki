@@ -41,4 +41,4 @@ We manage our tasks, sprints, and backlog using a **Trello board** that is organ
 ---
 
 ## 📎 Link to Trello Board
-> [Trello Board - PvB2025(https://your-trello-link-here)](https://trello.com/b/QKXxfOid/pvb2025)
+> [Trello Board - PvB2025](https://trello.com/b/QKXxfOid/pvb2025)
