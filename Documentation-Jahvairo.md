@@ -54,10 +54,18 @@ Display the health of Player and Enemy in the UI.
 
 ### Features
 * Health bar graphics are assigned and updated through the LevelManager.
-
 * Bars are linked to Character HealthComponent.
-
 * Fully supports future expansion for multiple enemies or boss health bars.
+
+```csharp
+// HealthComponent.cs (Excerpt)
+[SerializeField] private Image healthBarFill;
+
+public void UpdateHealthUI()
+{
+    healthBarFill.fillAmount = currentHealth / maxHealth;
+}
+```
 
 ## 🏆 Victory / Defeat System
 ### Purpose
