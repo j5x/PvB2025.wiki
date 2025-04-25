@@ -73,18 +73,42 @@ Manages end-of-round outcomes, either win or lose.
 
 ### Features
 * Integrated into `GameManager`.
-
 * Triggers when:
-
   * Player HP reaches 0 → Defeat
-
   * Enemy defeated and last round completed → Victory
-
   * Round timer expires → conditionally triggers Defeat
 
 * Displays Win/Lose UI panels.
-
 * Halts gameplay and disables input on end.
+
+```csharp
+// GameManager.cs (Excerpt)
+public void CheckVictoryCondition()
+{
+    if (playerHealth <= 0)
+    {
+        TriggerDefeat();
+    }
+    else if (AllEnemiesDefeated() && currentRound == finalRound)
+    {
+        TriggerVictory();
+    }
+}
+
+void TriggerDefeat()
+{
+    gameState = GameState.Defeat;
+    defeatPanel.SetActive(true);
+    DisableInput();
+}
+
+void TriggerVictory()
+{
+    gameState = GameState.Victory;
+    victoryPanel.SetActive(true);
+    DisableInput();
+}
+```
 
 ## 🧍 Character Prefabs (Player / Enemy)
 ### Purpose
