@@ -16,4 +16,4 @@ Visuele & Conceptuele documenten:
 
 Documentation:
 * [Documentation Jason](https://github.com/j5x/PvB2025/wiki/Documentatie-Jason)
-* [Documentation Gael]
+* [Documentation Gael](https://github.com/j5x/PvB2025/wiki/Documentation-Gael)
