@@ -121,7 +121,7 @@ public class CreditsPopup : MonoBehaviour
 
 ---
 
-## 🔢 Level Selector
+# 🔢 Level Selector
 - Button assigned to different scenes via a simple script:
 
 ```csharp
@@ -175,7 +175,7 @@ void Start()
 
 ---
 
-## 👾 Enemy Respawn System
+# 👾 Enemy Respawn System
 
 ### `HealthComponent.cs`
 - Triggers `OnDeath` event when HP reaches 0.
