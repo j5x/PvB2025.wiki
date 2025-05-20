@@ -327,3 +327,152 @@ Each character (player or enemy) points at one of these configs so you can tweak
 4. HealthComponent.TakeDamage() reduces HP, fires OnHealthChanged (UI updates), and if HP ≤ 0, fires OnDeath.
 
 5. OnDeath in the Character base class calls Die(), which cleans up the GameObject (and informs the spawner or round timer).
+
+
+# Special Attack System Documentation
+
+This document outlines the architecture, components, and integration steps for the green-only special attack feature in the Match-3 game.
+
+---
+
+## Overview
+
+When the player matches green tiles in the grid:
+
+1. **GridManager** detects and clears matches.
+
+2. It fires a **`OnColorMatched(string color, int count)`** event for every color, and a **`OnMatchMade()`** event for any match.
+
+3. A **`GreenSpecialController`** listens to these events:
+
+   * **`OnColorMatched`** → increments the **`SpecialBar`** only on green.
+   * **`OnMatchMade`** → decides whether to perform a normal or special attack:
+
+     * If the special bar is full, it fires the special attack via **`AttackComponent.PerformAttack(specialIndex)`**.
+     * Otherwise, it fires the normal attack via **`AttackComponent.PerformAttack()`**.
+
+4. **`AttackComponent`** executes the chosen `AttackConfig`, triggering animations and applying damage.
+
+---
+
+## Components
+
+### 1. GridManager
+
+* **Responsibilities**: Spawn tiles, detect matches, clear matched tiles, fire events.
+* **Key Fields**:
+
+  * `public event Action OnMatchMade;`
+  * `public event Action<string,int> OnColorMatched;`
+* **Integration Points**:
+
+  ```csharp
+  // Inside ClearMatches loop:
+  OnColorMatched?.Invoke(color, count);
+  OnMatchMade?.Invoke();
+  ```
+
+### 2. SpecialBar
+
+* **Responsibilities**: Track green "candy" points, display UI, reset on full.
+* **Public API**:
+
+  ```csharp
+  void AddCandy(int amount);
+  bool ConsumeFullBar();
+  ```
+* **Behavior**:
+
+  * `AddCandy` clamps currentCandy between 0 and maxCandy and updates the Slider.
+  * `ConsumeFullBar` returns true once when the bar hits max, then resets to zero.
+
+### 3. GreenSpecialController
+
+* **Responsibilities**: Orchestrate candy collection, UI filling, and conditional attack dispatch.
+* **Subscriptions**:
+
+  ```csharp
+  gridManager.OnColorMatched += HandleColorMatch;
+  gridManager.OnMatchMade    += HandleAnyMatch;
+  ```
+* **Logic**:
+
+  ```csharp
+  void HandleColorMatch(string color, int count)
+  {
+      if (color == "Green")
+          specialBar.AddCandy(count * candyPerTile);
+  }
+
+  void HandleAnyMatch()
+  {
+      if (specialBar.ConsumeFullBar())
+          attackComponent.PerformAttack(specialIndex); // special
+      else
+          attackComponent.PerformAttack();             // normal
+  }
+  ```
+
+### 4. AttackComponent
+
+* **Responsibilities**: Execute an `AttackConfig`: trigger animator, log, invoke damage after delay.
+* **Public API**:
+
+  ```csharp
+  void PerformAttack(int? attackIndex = null);
+  ```
+* **Internal Flow**:
+
+  ```csharp
+  int idx = attackIndex ?? Random.Range(...);
+  currentConfig = attackConfigs[idx];
+  animator.SetTrigger(currentConfig.animatorParameter);
+  Invoke(nameof(ExecuteAttackLogic), currentConfig.attackDelay);
+  ```
+
+---
+
+## Setup Instructions
+
+1. **GridManager**
+
+   * Place the `GridManager` prefab into your Match-3 scene.
+   * Ensure your tile prefabs are tagged exactly: `"Green"`, `"Red"`, `"Blue"`, etc.
+
+2. **Player Prefab**
+
+   * Add the `GreenSpecialController` component to your Player.
+   * Add or ensure `AttackComponent` and `SpecialBar` references:
+
+     * Leave `gridManager` blank → it will auto-find on scene load.
+     * `specialBar` → drag your UI Slider GameObject.
+     * `specialIndex` → index of *your* special `AttackConfig` in the `attackConfigs` list.
+
+3. **SpecialBar UI**
+
+   * Create a UI Slider.
+   * Attach the `SpecialBar` script.
+   * Configure `maxCandy` (e.g., 10).
+
+4. **AttackConfig SOs**
+
+   * Create ScriptableObjects under **Enemies/AttackConfig**.
+   * Fill `attackName`, `attackDamage`, `attackDelay`, `animatorParameter`.
+
+5. **Scene Loading**
+
+   * Player persists across scenes (e.g., from Selection to Match-3).
+   * `GreenSpecialController` uses `SceneManager.sceneLoaded` to subscribe when `GridManager` appears.
+
+---
+
+## Debugging Tips
+
+* **Subscription Logs**: In `GreenSpecialController`, log inside `TrySubscribe()` and your handlers.
+* **Event Firing Logs**: In `GridManager.ClearMatches`, log before `OnColorMatched` and `OnMatchMade`.
+* **Instance IDs**: Log `GetInstanceID()` to verify you subscribe to the correct `GridManager` instance.
+* **Tile Tag**: Check that your green prefab’s **Tag** field is exactly `"Green"`.
+
+---
+
+With these components wired together, you’ll have a modular, event-driven special attack that only triggers on green matches and cancels the normal attack when the special bar is full.
