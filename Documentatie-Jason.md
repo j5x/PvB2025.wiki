@@ -245,3 +245,40 @@ public class EnemySpawner : MonoBehaviour
 - Use `DontDestroyOnLoad` only on necessary singletons like GameManager.
 - Consider object pooling for performance if many enemies are involved.
 
+
+# 📌 GameManager
+
+**Purpose:**  
+Manages global game state across scenes, specifically tracking the selected character prefab.
+
+**Key Features:**
+- Singleton pattern with `DontDestroyOnLoad`.
+- Holds reference to `SelectedCharacterPrefab`.
+- Event `OnCharacterSelected` notifies UI when a character is picked.
+
+**Usage:**
+```csharp
+GameManager.Instance.SelectCharacter(prefab);
+GameManager.Instance.SelectedCharacterPrefab;
+```
+
+---
+
+
+# 🧠 Dynamic Enemy Health Targeting
+
+**Purpose:**  
+Automatically tracks the next enemy when the current one is defeated.
+
+**Key Features:**
+- Searches for GameObject with tag `"Enemy"`.
+- Subscribes to new enemy's `HealthComponent` dynamically.
+
+**Usage:**
+```csharp
+GameObject enemy = GameObject.FindWithTag("Enemy");
+targetHealthComponent = enemy.GetComponent<HealthComponent>();
+```
+
+---
+
