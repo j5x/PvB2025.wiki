@@ -80,13 +80,11 @@ private IEnumerator MoveTile(Tile tile, Vector3 targetPos)
 
 ***
 
-## 📱 UI Scaling (Main Menu)
-- **Background Scaling**: Uses a `Canvas` with `CanvasScaler` set to `Scale With Screen Size` to support phone resolutions.
-- **Button Scaling**: Buttons are inside the Canvas with anchoring and responsive layout (e.g., Vertical Layout Group, Content Size Fitter).
+
 
 ---
 
-## 🎮 Main Menu
+# 🎮 Main Menu
 Loads the next scene when pressed:
 This is the start button
 ```csharp
@@ -101,7 +99,9 @@ public class StartButton : MonoBehaviour
     }
 }
 ```
-
+## 📱 UI Scaling (Main Menu)
+- **Background Scaling**: Uses a `Canvas` with `CanvasScaler` set to `Scale With Screen Size` to support phone resolutions.
+- **Button Scaling**: Buttons are inside the Canvas with anchoring and responsive layout (e.g., Vertical Layout Group, Content Size Fitter).
 ---
 This is the credits button
 - UI Text/Panel toggled by button:
