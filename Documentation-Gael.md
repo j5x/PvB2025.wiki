@@ -476,3 +476,33 @@ When the player matches green tiles in the grid:
 ---
 
 With these components wired together, you’ll have a modular, event-driven special attack that only triggers on green matches and cancels the normal attack when the special bar is full.
+
+<html>
+<body>
+<!--StartFragment--><h2 data-pm-slice="1 3 []"><span>🎵 BackgroundMusicManager Documentation</span></h2><p><span><strong>Description:</strong></span><span>
+The </span><code><span>BackgroundMusicManager</span></code><span> is responsible for loading, playing, and managing background music in Candy Dandy. This class ensures seamless transitions between music tracks, maintains volume settings, and responds to game events (such as pausing, resuming, or changing game scenes).</span></p><h3><span>Core Functionality</span></h3><ul data-spread="false"><li><p><span><strong>Singleton Pattern:</strong></span><span> Guarantees a single centralized instance that consistently manages music playback.</span></p></li><li><p><span><strong>Track Loading:</strong></span><span> Asynchronously loads audio clips from the </span><code><span>Resources</span></code><span> folder or via asset bundles.</span></p></li><li><p><span><strong>Transitions:</strong></span><span> Supports crossfading between two tracks with configurable fade duration.</span></p></li><li><p><span><strong>Volume Control:</strong></span><span> Tracks current volume settings and applies changes in real time (including mute/unmute).</span></p></li><li><p><span><strong>Event Handling:</strong></span><span> Listens for game events to pause, resume, or switch tracks at level transitions.</span></p></li></ul><h3><span>Public Method Overview</span></h3>
+Method | Description
+-- | --
+void PlayMusic(string trackName) | Plays the specified track. If another track is already playing, it crossfades to the new one.
+void StopMusic(float fadeDuration = 1f) | Stops the current track using a fade-out over fadeDuration seconds.
+void SetVolume(float volume) | Sets the music volume (0.0 – 1.0) and applies it immediately.
+void Mute(bool mute) | Mutes or unmutes the music.
+void OnLevelChanged(int newLevelIndex) | Automatically loads and plays the appropriate track for the new level.
+
+<h3><span>Usage Example</span></h3><pre><code><span>// Start background music at game launch
+BackgroundMusicManager.Instance.PlayMusic("MainTheme");
+
+// Mute music when opening the pause menu
+BackgroundMusicManager.Instance.Mute(true);
+
+// Unmute with fade-in effect
+BackgroundMusicManager.Instance.Mute(false);
+
+// Switch to boss battle theme during a level change
+BackgroundMusicManager.Instance.PlayMusic("BossTheme");</span></code></pre><h3><span>Implementation Details</span></h3><ul data-spread="false"><li><p><span><strong>AudioSource Pool:</strong></span><span> Maintains one or more </span><code><span>AudioSource</span></code><span> components on the </span><code><span>MusicPlayer</span></code><span> GameObject for handling crossfades.</span></p></li><li><p><span><strong>Fade Coroutine:</strong></span><span> Uses coroutines to smoothly interpolate volume during fade-in and fade-out operations.</span></p></li><li><p><span><strong>Configuration:</strong></span><span> Supports configurable default settings (fade duration, default track) via a </span><code><span>ScriptableObject</span></code><span>.</span></p></li></ul><h3><span>Extension Possibilities</span></h3><ul data-spread="false"><li><p><span>Adaptive music support: Dynamically adjust music based on gameplay intensity.</span></p></li><li><p><span>Integration with audio mixer groups: Apply real-time effects like reverb or low-pass filters.</span></p></li><li><p><span>Track preloading: Preload upcoming tracks to minimize loading delays during scene transitions.</span></p></li></ul><!--EndFragment-->
+</body>
+</html>
+
+
+
+
