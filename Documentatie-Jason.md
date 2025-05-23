@@ -76,9 +76,11 @@ private IEnumerator MoveTile(Tile tile, Vector3 targetPos)
 
 
 ***
-
+### `Grid Manager`
+![gridmanager](https://github.com/user-attachments/assets/e92f98df-3639-463e-8c9d-57e8698d2a54)
 
 ***
+
 
 
 
