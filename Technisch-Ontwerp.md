@@ -53,6 +53,7 @@ flowchart TD
    * Uses a turn-based combat system based on collected moves.
 
    * AI-controlled enemy with behavior trees.
+   * Array of attacks instead of list since attacks are predefined.
 
 ```mermaid
 graph LR
