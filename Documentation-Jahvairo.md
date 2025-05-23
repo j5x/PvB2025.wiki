@@ -1,37 +1,42 @@
 # ⚙️ Game Systems Overview
+
 ## This page documents the key systems recently implemented in the project. These systems form the foundation for core gameplay, visuals, and character interactions.
 
 ---
 
 ## 📱 UI Scaling System
+
 ### Purpose
-* Ensures UI elements scale correctly across different mobile resolutions and aspect ratios.
+
+Ensures UI elements scale correctly across different mobile resolutions and aspect ratios.
 
 ### Features
-* Uses Canvas Scaler set to Scale with Screen Size.
+
+* Canvas Scaler set to Scale with Screen Size.
 * Target resolution: 1080x1920 (Portrait).
-* Anchors and pivots are set carefully for adaptive layouts.
-* Combined with SafeArea system for notch support (see below).
+* Anchors and pivots carefully configured.
+* Combined with SafeArea system for notch support.
 
 ```csharp
-// Canvas Scaler Settings Example
 canvasScaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
 canvasScaler.referenceResolution = new Vector2(1080, 1920);
 canvasScaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
 canvasScaler.matchWidthOrHeight = 0.5f; // Balanced scaling
 ```
 
+---
+
 ## 🧷 Safe Area Support
+
 ### Purpose
-Ensures UI does not overlap with device-specific screen cutouts (e.g., notches, home bars).
+
+Prevents UI overlap with notches/home bars.
 
 ### Features
-* Implemented via a SafeAreaController MonoBehaviour.
-* Dynamically adjusts RectTransforms to fit inside the platform-specific safe zone.
-* Works on iOS and Android.
+
+* `SafeAreaController` dynamically adjusts `RectTransform` anchors.
 
 ```csharp
-// SafeAreaController.cs (Excerpt)
 void ApplySafeArea()
 {
     Rect safeArea = Screen.safeArea;
@@ -48,17 +53,20 @@ void ApplySafeArea()
 }
 ```
 
+---
+
 ## 🩸 HP Bar Integration
+
 ### Purpose
-Display the health of Player and Enemy in the UI.
+
+Displays Player and Enemy health in the UI.
 
 ### Features
-* Health bar graphics are assigned and updated through the LevelManager.
-* Bars are linked to Character HealthComponent.
-* Fully supports future expansion for multiple enemies or boss health bars.
+
+* Bars are linked to `HealthComponent`.
+* Updates via `LevelManager`.
 
 ```csharp
-// HealthComponent.cs (Excerpt)
 [SerializeField] private Image healthBarFill;
 
 public void UpdateHealthUI()
@@ -67,83 +75,63 @@ public void UpdateHealthUI()
 }
 ```
 
+---
+
 ## 🏆 Victory / Defeat System
+
 ### Purpose
-Manages end-of-round outcomes, either win or lose.
+
+Manages round-end win/lose states.
 
 ### Features
-* Integrated into `GameManager`.
-* Triggers when:
-  * Player HP reaches 0 → Defeat
-  * Enemy defeated and last round completed → Victory
-  * Round timer expires → conditionally triggers Defeat
 
-* Displays Win/Lose UI panels.
-* Halts gameplay and disables input on end.
+* Integrated in `GameManager`.
+* Triggers via HP or round status.
+* Locks input and displays result UI.
 
 ```csharp
-// GameManager.cs (Excerpt)
 public void CheckVictoryCondition()
 {
     if (playerHealth <= 0)
-    {
         TriggerDefeat();
-    }
     else if (AllEnemiesDefeated() && currentRound == finalRound)
-    {
         TriggerVictory();
-    }
 }
 
-void TriggerDefeat()
-{
-    gameState = GameState.Defeat;
-    defeatPanel.SetActive(true);
-    DisableInput();
-}
-
-void TriggerVictory()
-{
-    gameState = GameState.Victory;
-    victoryPanel.SetActive(true);
-    DisableInput();
-}
+void TriggerDefeat() { /* ... */ }
+void TriggerVictory() { /* ... */ }
 ```
 
+---
+
 ## 🧍 Character Prefabs (Player / Enemy)
-### Purpose
-Provides modular prefabs for spawning characters in the scene.
 
-### Player Prefab
-* Contains:
+### Modular Prefab Design
 
-  * `Character` : 'Player.cs'
+#### Player Prefab
 
-  * `HealthComponent.cs`
+* `Character.cs`
+* `HealthComponent.cs`
+* `AttackComponent.cs` (AI disabled)
+* `Animator` (combat transitions)
 
-  * `AttackComponent.cs` with AI-control disabled
- 
-  * `Animator` with combat transitions
+#### Enemy Prefab
 
-### Enemy Prefab
-* Contains:
+* `Enemy.cs`
+* `AttackComponent.cs` (random attacks)
+* `Animator` (multiple animations)
 
-  * `Character` : `Enemy.cs`
-
-  * `AttackComponent.cs` - with an array of attacks
-
-  * `Animator` with 3+ randomizable attack animations
+---
 
 ## 🥊 Attack System (Player + Enemy)
 
 ### AttackComponent
-- Holds a list of `AttackConfig` ScriptableObjects.
-- Plays the associated animation (`animator.SetTrigger()`).
-- After a configurable delay, applies damage directly to the opposing character.
-- ✅ No hitboxes or colliders needed — targets are found via `FindObjectOfType<>()`.
+
+* Uses `AttackConfig` ScriptableObjects.
+* Animations via `SetTrigger()`.
+* Delayed damage to opposing character.
 
 ```csharp
-// AttackComponent.cs (Excerpt)
 public void PerformAttack(int? attackIndex = null)
 {
     currentAttackConfig = attackConfigs[attackIndex ?? Random.Range(0, attackConfigs.Count)];
@@ -155,18 +143,52 @@ private void ExecuteAttackLogic()
 {
     if (character is Player)
         FindObjectOfType<Enemy>()?.TakeDamage(currentAttackConfig.attackDamage);
-    else if (character is Enemy)
+    else
         FindObjectOfType<Player>()?.TakeDamage(currentAttackConfig.attackDamage);
 }
 ```
 
-## 🧑‍🎮 Player Attacks
-- Triggered by Match-3 input (`GridManager.OnMatchMade`).
-- Has a short cooldown (`attackCooldown`) to prevent rapid spamming.
-- Damage is applied automatically — no physical collision checks required.
+---
+
+## 💥 VFX System (Visual Feedback for Attacks)
+
+### Purpose
+
+Adds animated visual feedback using VFX prefabs.
+
+### Features
+
+* `VfxComponent` added to characters.
+* AttackConfig updated with VFX Prefab reference.
+* Instantiates VFX prefab when attack triggers.
 
 ```csharp
-// Player.cs (Excerpt)
+// VfxComponent.cs (Excerpt)
+public void PlayVFX(GameObject vfxPrefab, Vector3 position)
+{
+    if (vfxPrefab != null)
+        Instantiate(vfxPrefab, position, Quaternion.identity);
+}
+```
+
+```csharp
+// AttackConfig.cs includes:
+public GameObject vfxPrefab;
+```
+
+```csharp
+// In AttackComponent.cs
+vfxComponent.PlayVFX(currentAttackConfig.vfxPrefab, transform.position);
+```
+
+---
+
+## 🧑‍🎮 Player Attacks
+
+* Triggered by Match-3 input.
+* Cooldown prevents spam.
+
+```csharp
 protected override void Attack()
 {
     if (isAttacking || attackComponent == null || attackComponent.attackConfigs.Count == 0)
@@ -177,23 +199,26 @@ protected override void Attack()
     StartCoroutine(ResetAttackCooldown());
 }
 ```
-## 👹 Enemy (Inherits from Character)
 
-### 🔧 Initialization
-- Retrieves (or adds) `AttackComponent` in `Awake()`.
-- Sets default attack via `InitializeAttack()`.
-- Starts timed AI attack loop using `AIControlledAttackLoop(interval)`.
+---
 
-### 🕒 Auto-Attacks
-- Attacks repeatedly using `InvokeRepeating()` every `attackInterval` seconds.
-- Chooses a random attack from the list each time.
+## 👹 Enemy System
 
-### 💀 On Death
-- Notifies `RoundTimer` directly via `NotifyEnemyDefeated()`.
-- Allows `GameManager` to track round progression.
+### Initialization
+
+* Grabs AttackComponent in `Awake()`.
+* Starts AI attack loop.
+
+### Auto-Attacks
+
+* Uses `InvokeRepeating()` every interval.
+* Randomly selects attack each cycle.
+
+### Death
+
+* Notifies `RoundTimer`.
 
 ```csharp
-// AttackComponent.cs (Excerpt)
 public void AIControlledAttackLoop(float interval)
 {
     if (!isAIControlled) return;
@@ -201,38 +226,44 @@ public void AIControlledAttackLoop(float interval)
 }
 ```
 
+---
 
-## 🧠 Character Classes (Inheritance)
+## 🧠 Character Class Inheritance
+
 ### Base Class: `Character`
-* Shared logic for:
-  * HealthComponent
-  * AttackComponent
-  * Damage + hit reactions
-
-  * Animator setup
-
-  * Animation triggers
 
 ```csharp
-// Character.cs (Excerpt)
-public virtual void TakeDamage(float damage)
+public class Character : MonoBehaviour
 {
-    if (healthComponent != null)
-        healthComponent.TakeDamage((int)damage);
+    protected HealthComponent healthComponent;
+    protected AttackComponent attackComponent;
+    protected VfxComponent vfxComponent;
+
+    public virtual void TakeDamage(float damage)
+    {
+        if (healthComponent != null)
+            healthComponent.TakeDamage((int)damage);
+    }
 }
 ```
 
-### Subclasses:
-* `Player`
+### Subclasses
 
-  * Controlled via Match-3.
+* `Player`: Match-3 controlled.
+* `Enemy`: AI-driven via timed attack system.
 
-  * Triggers attacks via tile matches.
+```mermaid
+classDiagram
+    Character <|-- Player
+    Character <|-- Enemy
+    class Character {
+        -HealthComponent healthComponent
+        -AttackComponent attackComponent
+        -VfxComponent vfxComponent
+        +TakeDamage(float)
+    }
+    class Player
+    class Enemy
+```
 
-* `Enemy`
-
-  * AI-driven.
-
-  * Executes timed attacks from list.
-
-  * Uses EnemyAIComponent for behavior.
+---
