@@ -103,3 +103,43 @@ Tijdens Sprint Review 2 kregen we waardevolle feedback van de klant op onze huid
 - Startscherm bijwerken met HP-icoon.
 - Bug in refill logica oplossen.
 - Feedback verwerken in design- en gameplaydocumentatie.
+
+## 📋 Sprint Review 3 – Klantfeedback
+
+*Tijdens Sprint Review 3 ontvingen we waardevolle klantfeedback op de voortgang van Candy Dandy. Hieronder volgt een overzicht van de belangrijkste aandachtspunten en bijbehorende actiepunten:*
+
+### 💡 Functionaliteit & Gameplay
+
+* **Kleuren matching bij karakter power:** Zorg dat de kleuren van de snoepjes overeenkomen met de bijbehorende karakter-abilities voor duidelijke feedback.
+* **Pauze tussen enemies:** Voeg korte pauzes tussen vijanden toe om de gameplay-ritme te verbeteren.
+* **Matches:** De overgang van buggy naar ‘satisfying’ matches moet consistent aanvoelen.
+* **Chapter-based levels na verslaan:** Voeg na het verslaan van een level meer ‘chapter-based’ levels toe om een opbouwende progressie te creëren.
+
+### 🎨 UI & Visuele feedback
+
+* **Stem ‘Candy Police’:** Integreer de stem van de Candy Police voor extra karakter en feedback.
+* **Homescreen-knoppen:** Zorg dat de knoppen voor terug naar het homescreen correct functioneren.
+* **Level-up in Development:** Laat level-up animaties zien in de Development-modus om de progressie visueel te benadrukken.
+
+### 🐞 Bugs & Techniek
+
+* **Sound effects ontbreken:** Voeg de ontbrekende geluidseffecten toe om de speelervaring volledig te maken.
+* **Device simulator:** Zorg dat de simulator werkt op meerdere telefoons voor compatibiliteitstesten.
+* **Grid-relatie:** Bewaak en optimaliseer de relatie met het grid voor stabiele gameplay zonder visuele glitches.
+
+### 🔍 Referenties & Inspiratie
+
+* **Inspiratiebronnen onderzoeken:** Bekijk referenties zoals Puzzle Quest, Candy Crush en Best Fiends voor best practices in gameplay, UI en balancing.
+
+### ✅ Actiepunten voor volgende sprint
+
+1. Kleuren van snoepjes koppelen aan karakter powers.
+2. Implementeren van pauzes tussen vijanden.
+3. Sound effects toevoegen.
+4. Fix homescreen-knoppen.
+5. Test en valideer matches op ‘satisfying’ gevoel.
+6. Ontwikkel chapter-based levelprogressie.
+7. Device simulator optimaliseren voor meerdere apparaten.
+8. Level-up animaties in Development zichtbaar maken.
+9. Feedback documenteren in design- en gameplaydocumentatie.
+
