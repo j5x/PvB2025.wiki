@@ -9,6 +9,11 @@ Allow the **Match-3 grid** to be manually positioned in the Unity Inspector usin
 ---
 
 ## ✅ Final Setup
+### Features
+✅ No pre-existing matches at the start.  
+✅ Swappable tiles with valid match detection.  
+✅ Tile gravity ensures tiles fall into empty spaces.  
+✅ Grid automatically refills after matches.  
 
 ### Grid Offset Variable
 
