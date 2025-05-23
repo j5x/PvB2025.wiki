@@ -282,3 +282,67 @@ targetHealthComponent = enemy.GetComponent<HealthComponent>();
 
 ---
 
+
+# 📘 DonutCopTutorial System
+
+This system handles a talking animated character ("Donut Cop") that delivers tutorial lines via a speech bubble on screen.
+
+---
+
+## 🧩 Components
+
+| Object              | Description                                                  |
+|---------------------|--------------------------------------------------------------|
+| `DonutCopTutorial`  | Main script controlling the tutorial sequence.               |
+| `Animator`          | Animates the cop (`Idle`, `Talk`, etc.).                     |
+| `SpeechBubble`      | A UI GameObject (enabled/disabled to show dialogue).         |
+| `TextMeshProUGUI`   | Displays typed-out tutorial text inside the bubble.          |
+| `SceneManager`      | Used to transition to the next scene after tutorial ends.    |
+
+---
+
+## 🧠 How It Works
+
+1. **Tutorial Starts Automatically** on `Start()`.
+2. **Each line of dialogue** is typed out character by character.
+3. **Cop animation** is triggered (`"Talk"` trigger).
+4. **Player can tap** to skip typing and instantly show full text.
+5. **After all lines**, the speech bubble disappears.
+6. **Scene is changed automatically** to the next level or scene.
+
+---
+
+## ⚙️ Configuration
+
+In `DonutCopTutorial.cs`:
+
+```csharp
+[SerializeField] private string[] tutorialLines;         // Lines of dialogue
+[SerializeField] private float delayBetweenLines = 1.5f; // Delay after each line
+[SerializeField] private float textTypingSpeed = 0.03f;  // Speed of character-by-character typing
+[SerializeField] private string nextSceneName = "Level1"; // Scene to load after tutorial
+```
+
+---
+
+## ✅ Example Usage
+
+- Place a Donut Cop GameObject in Canvas.
+- Attach `DonutCopTutorial.cs`.
+- Assign:
+  - Animator with `"Talk"` trigger.
+  - `speechBubble` GameObject.
+  - TextMeshPro component inside the bubble.
+- Populate `tutorialLines[]` in Inspector.
+- Make sure `nextSceneName` matches your level name.
+
+---
+
+## 🖱️ Interaction
+
+| Action                   | Result                             |
+|--------------------------|------------------------------------|
+| Tap during typing        | Skips to full sentence instantly. |
+| Wait for auto progression| Moves to next sentence.           |
+| Last line completes      | Loads new scene.                  |
+
