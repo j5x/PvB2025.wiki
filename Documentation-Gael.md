@@ -503,6 +503,33 @@ BackgroundMusicManager.Instance.PlayMusic("BossTheme");</span></code></pre><h3><
 </body>
 </html>
 
+<html>
+<body>
+<!--StartFragment--><h3 data-pm-slice="1 3 []"><span>⚔️ SpecialAttackManager Documentation</span></h3><p><span><strong>Description:</strong></span><span>
+The </span><code><span>SpecialAttackManager</span></code><span> orchestrates special abilities for characters in Candy Dandy. It handles registration, execution, visual/audio effects, damage calculation, and cooldown management to ensure balanced and responsive gameplay.</span></p><h4><span>Core Functionality</span></h4><ul data-spread="false"><li><p><span><strong>Initialization:</strong></span><span> Registers each character’s special attack parameters (damage, range, cooldown, effect prefab) at game startup.</span></p></li><li><p><span><strong>Execution Trigger:</strong></span><span> Listens for player input or AI triggers to initiate a special attack sequence.</span></p></li><li><p><span><strong>VFX &amp; SFX Playback:</strong></span><span> Spawns particle systems, animates effects, and plays associated sound clips when an attack is executed.</span></p></li><li><p><span><strong>Damage Resolution:</strong></span><span> Determines targets in range, applies damage based on character stats and resistances, and notifies health systems.</span></p></li><li><p><span><strong>Cooldown Management:</strong></span><span> Starts and tracks cooldown timers to prevent repeated use, firing events when cooldowns begin or end.</span></p></li></ul><h4><span>Public Method Overview</span></h4>
+Method | Description
+-- | --
+void RegisterAttack(string characterId, AttackConfig config) | Registers a special attack configuration for a character.
+void ExecuteAttack(string characterId, Vector3 position) | Executes the special attack at the given position, if off cooldown.
+bool IsOnCooldown(string characterId) | Returns true if the specified character’s special attack is still cooling down.
+float GetCooldownRemaining(string characterId) | Returns the remaining cooldown time in seconds.
+event Action<string, bool> OnCooldownChanged | Event invoked when a character’s cooldown status changes (true = cooldown started, false = ended).
 
+<h4><span>Usage Example</span></h4><pre><code><span>// Define attack configuration
+AttackConfig fireballConfig = new AttackConfig {
+    damage       = 50,
+    range        = 5f,
+    cooldown     = 10f,
+    effectPrefab = fireballPrefab
+};
+// Register the attack
+SpecialAttackManager.Instance.RegisterAttack("LollyGirl", fireballConfig);
 
+// When player presses the special attack button:
+if (!SpecialAttackManager.Instance.IsOnCooldown("LollyGirl")) {
+    Vector3 targetPos = GetAttackTargetPosition();
+    SpecialAttackManager.Instance.ExecuteAttack("LollyGirl", targetPos);
+}</span></code></pre><h4><span>Implementation Details</span></h4><ul data-spread="false"><li><p><span><strong>AttackConfig Struct:</strong></span><span> Encapsulates damage, range, cooldown duration, and effect prefab.</span></p></li><li><p><span><strong>Coroutine CooldownRoutine:</strong></span><span> Manages per-character cooldowns with yield-based timing.</span></p></li><li><p><span><strong>Object Pooling:</strong></span><span> Reuses instantiated VFX prefabs for performance efficiency.</span></p></li><li><p><span><strong>Event-Driven UI:</strong></span><span> UI buttons or overlays subscribe to </span><code><span>OnCooldownChanged</span></code><span> to reflect availability.</span></p></li></ul><h4><span>Extension Opportunities</span></h4><ul data-spread="false"><li><p><span><strong>Composite Attacks:</strong></span><span> Support chaining multiple effects in one special move.</span></p></li><li><p><span><strong>Upgrade Scaling:</strong></span><span> Adjust damage or cooldown based on player progression or item buffs.</span></p></li><li><p><span><strong>Advanced Audio Mixing:</strong></span><span> Integrate with audio mixer snapshots for dynamic attack soundscapes.</span></p></li></ul><!--EndFragment-->
+</body>
+</html>
 
